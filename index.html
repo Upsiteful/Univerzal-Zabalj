@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UNIVERZAL — Građevinski materijal, boje, alat | Žabalj • Đurđevo • Gospođinci</title>
+  <meta name="description" content="UNIVERZAL d.o.o. — trgovina na veliko i malo: građevinski materijal, elektro i vodovodni program, miksovanje boja i lakova, alat i oprema. Lokacije: Žabalj, Đurđevo, Gospođinci." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <!-- Premium-ish font (CDN). Ako hoćeš totalno offline: obriši ova 2 linka i stavi system font. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================
+       UNIVERZAL — "€5000 look"
+       Single-file build: HTML/CSS/JS
+       ============================= */
+
+    :root{
+      --bg0:#070a12;
+      --bg1:#0b1220;
+      --card: rgba(255,255,255,0.06);
+      --card2: rgba(255,255,255,0.085);
+      --stroke: rgba(255,255,255,0.12);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.68);
+      --muted2: rgba(255,255,255,0.55);
+
+      --brand:#4da3ff;
+      --brand2:#8a5cff;
+      --accent:#1ee3b6;
+      --warn:#ffcc66;
+
+      --shadow: 0 20px 80px rgba(0,0,0,.45);
+      --shadow2: 0 18px 50px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 26px;
+
+      --max: 1180px;
+
+      --ease: cubic-bezier(.2,.9,.2,1);
+      --ease2: cubic-bezier(.2,.8,.2,1);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 20% 10%, rgba(77,163,255,.20), transparent 55%),
+                  radial-gradient(900px 600px at 80% 20%, rgba(138,92,255,.22), transparent 55%),
+                  radial-gradient(700px 500px at 60% 80%, rgba(30,227,182,.12), transparent 55%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a{color:inherit; text-decoration:none}
+    button{font-family:inherit}
+
+    /* Subtle animated noise */
+    .noise{
+      pointer-events:none;
+      position:fixed; inset:0;
+      opacity:.07;
+      mix-blend-mode: overlay;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="240" height="240" filter="url(%23n)" opacity=".45"/></svg>');
+      background-size:240px 240px;
+      animation: noiseMove 8s steps(2) infinite;
+    }
+    @keyframes noiseMove{
+      0%{transform:translate3d(0,0,0)}
+      25%{transform:translate3d(-3%,2%,0)}
+      50%{transform:translate3d(2%,-2%,0)}
+      75%{transform:translate3d(4%,3%,0)}
+      100%{transform:translate3d(0,0,0)}
+    }
+
+    /* Floating glow blobs */
+    .blob{
+      position:absolute;
+      width:520px; height:520px;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity:.22;
+      transform: translate3d(0,0,0);
+      animation: float 10s var(--ease) infinite;
+    }
+    .blob.b1{ background: radial-gradient(circle at 30% 30%, rgba(77,163,255,.75), transparent 60%);
+              left:-140px; top:-140px; animation-duration: 12s;}
+    .blob.b2{ background: radial-gradient(circle at 30% 30%, rgba(138,92,255,.75), transparent 60%);
+              right:-220px; top:40px; animation-duration: 14s;}
+    .blob.b3{ background: radial-gradient(circle at 30% 30%, rgba(30,227,182,.7), transparent 60%);
+              left:20%; bottom:-260px; animation-duration: 16s;}
+    @keyframes float{
+      0%{transform: translate3d(0,0,0) scale(1)}
+      50%{transform: translate3d(0,-16px,0) scale(1.05)}
+      100%{transform: translate3d(0,0,0) scale(1)}
+    }
+
+    /* Layout helpers */
+    .wrap{max-width:var(--max); margin:0 auto; padding: 0 22px;}
+    .section{padding: 92px 0; position:relative;}
+    .grid{display:grid; gap:18px;}
+    .two{grid-template-columns: 1.15fr .85fr;}
+    .three{grid-template-columns: repeat(3, 1fr);}
+    .four{grid-template-columns: repeat(4, 1fr);}
+    @media (max-width: 980px){
+      .two,.three,.four{grid-template-columns:1fr}
+      .section{padding: 74px 0;}
+    }
+
+    /* Navbar */
+    .nav{
+      position:sticky; top:0; z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(8,12,22,.72), rgba(8,12,22,.35));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .navInner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.3px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius: 10px;
+      background: radial-gradient(circle at 30% 20%, rgba(77,163,255,.95), rgba(138,92,255,.85) 60%, rgba(30,227,182,.75));
+      box-shadow: 0 12px 40px rgba(77,163,255,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,.28), transparent);
+      transform: rotate(25deg);
+      animation: shine 3.2s var(--ease) infinite;
+    }
+    @keyframes shine{
+      0%{transform: translateX(-30%) rotate(25deg)}
+      60%{transform: translateX(55%) rotate(25deg)}
+      100%{transform: translateX(55%) rotate(25deg)}
+    }
+
+    .navLinks{
+      display:flex; align-items:center; gap:16px;
+      color: var(--muted);
+      font-weight:600;
+      font-size: 14px;
+    }
+    .navLinks a{
+      padding: 10px 10px;
+      border-radius: 12px;
+      transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+    }
+    .navLinks a:hover{
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+    .navCtas{display:flex; align-items:center; gap:10px;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:700;
+      font-size: 14px;
+      transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+      box-shadow: 0 14px 40px rgba(0,0,0,.25);
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16);}
+    .btn.primary{
+      border-color: rgba(77,163,255,.42);
+      background: linear-gradient(135deg, rgba(77,163,255,.26), rgba(138,92,255,.20));
+    }
+    .btn.primary:hover{border-color: rgba(77,163,255,.60)}
+    .btn .dot{
+      width:9px; height:9px; border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(30,227,182,.12);
+    }
+
+    .burger{display:none}
+    @media (max-width: 920px){
+      .navLinks{display:none}
+      .burger{display:inline-flex}
+    }
+
+    /* Mobile menu */
+    .drawer{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      opacity:0; pointer-events:none;
+      transition: opacity .25s var(--ease);
+      z-index: 80;
+    }
+    .drawer.open{opacity:1; pointer-events:auto;}
+    .drawerPanel{
+      position:absolute; right:0; top:0; height:100%;
+      width:min(380px, 92vw);
+      background: linear-gradient(180deg, rgba(12,18,32,.98), rgba(10,15,28,.94));
+      border-left: 1px solid rgba(255,255,255,.10);
+      transform: translateX(101%);
+      transition: transform .35s var(--ease2);
+      padding: 18px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .drawer.open .drawerPanel{transform: translateX(0);}
+    .drawerTop{display:flex; align-items:center; justify-content:space-between; padding: 6px 4px 12px;}
+    .drawerLinks{display:flex; flex-direction:column; gap:10px; padding: 6px 0;}
+    .drawerLinks a{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      font-weight:700;
+    }
+    .drawerLinks a:hover{background: rgba(255,255,255,.07)}
+    .divider{height:1px; background: rgba(255,255,255,.10); margin: 8px 0;}
+    .small{font-size:12px; color: var(--muted2); line-height:1.45}
+
+    /* Hero */
+    header.hero{
+      position:relative;
+      padding: 74px 0 32px;
+      overflow:hidden;
+    }
+    .hero .wrap{position:relative}
+    .heroCard{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:0;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){ .heroGrid{grid-template-columns:1fr;} }
+
+    .heroLeft{padding: 42px 40px 34px; position:relative;}
+    @media (max-width: 560px){ .heroLeft{padding: 34px 22px 22px;} }
+
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-weight:700;
+      font-size: 13px;
+    }
+    .badge .spark{
+      width:18px; height:18px; border-radius: 8px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(77,163,255,.6) 45%, rgba(138,92,255,.55));
+      box-shadow: 0 14px 40px rgba(77,163,255,.12);
+    }
+    h1{
+      margin: 16px 0 10px;
+      font-size: clamp(30px, 3.6vw, 52px);
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+    }
+    .lead{
+      color: var(--muted);
+      font-size: clamp(15px, 1.2vw, 18px);
+      line-height:1.6;
+      max-width: 56ch;
+      margin: 0 0 20px;
+    }
+    .heroCtas{display:flex; gap:12px; flex-wrap:wrap; margin-top: 18px;}
+    .heroCtas .btn{padding: 12px 16px; border-radius: 16px;}
+    .heroCtas .btn.secondary{background: rgba(255,255,255,.05);}
+
+    .trustRow{
+      margin-top: 22px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      color: var(--muted2);
+      font-weight:700;
+      font-size: 13px;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .check{
+      width:16px; height:16px; border-radius: 6px;
+      background: rgba(30,227,182,.18);
+      border: 1px solid rgba(30,227,182,.35);
+      position:relative;
+    }
+    .check:after{
+      content:"";
+      position:absolute;
+      left:4px; top:4px;
+      width:7px; height:4px;
+      border-left:2px solid rgba(30,227,182,.95);
+      border-bottom:2px solid rgba(30,227,182,.95);
+      transform: rotate(-45deg);
+    }
+
+    .heroRight{
+      position:relative;
+      border-left: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(800px 400px at 30% 10%, rgba(77,163,255,.22), transparent 60%),
+        radial-gradient(800px 500px at 70% 80%, rgba(30,227,182,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.02));
+    }
+    @media (max-width: 980px){ .heroRight{border-left:none; border-top:1px solid rgba(255,255,255,.10);} }
+
+    .preview{
+      padding: 22px;
+      height:100%;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .kpiRow{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+    .kpi{
+      padding: 14px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .kpi::before{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.16), transparent 55%);
+      transform: translate3d(-10%, -8%, 0);
+    }
+    .kpiTop{display:flex; align-items:center; justify-content:space-between; gap:8px; position:relative;}
+    .kpiLabel{color: var(--muted2); font-weight:800; font-size:12px; letter-spacing:.2px;}
+    .kpiVal{font-size: 22px; font-weight: 900; letter-spacing:-.2px; margin-top: 6px; position:relative;}
+    .kpiSub{color: var(--muted2); font-weight:700; font-size:12px; margin-top: 2px; position:relative;}
+    .tag{
+      font-size: 11px;
+      font-weight:900;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.82);
+    }
+
+    .contactCard{
+      margin-top:auto;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 16px;
+      box-shadow: var(--shadow2);
+    }
+    .contactCard h3{
+      margin:0 0 8px;
+      font-size: 16px;
+      letter-spacing:-.2px;
+    }
+    .contactLines{display:grid; gap:8px; color: var(--muted); font-weight:700; font-size: 13px;}
+    .contactLines a{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      transition: transform .25s var(--ease), background .25s var(--ease), border-color .25s var(--ease);
+    }
+    .contactLines a:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14);}
+    .mono{font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1;}
+    .hint{font-size:12px; color: var(--muted2); margin-top:10px; line-height:1.45}
+
+    /* Section titles */
+    .kicker{
+      color: rgba(255,255,255,.75);
+      font-weight:900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    .title{
+      margin: 10px 0 10px;
+      font-size: clamp(22px, 2.3vw, 36px);
+      line-height:1.15;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      color: var(--muted);
+      line-height:1.7;
+      max-width: 70ch;
+      margin: 0 0 24px;
+    }
+
+    /* Cards */
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow2);
+      padding: 18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card.hover{
+      transition: transform .28s var(--ease), border-color .28s var(--ease), background .28s var(--ease);
+    }
+    .card.hover:hover{
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.16);
+      background: rgba(255,255,255,.055);
+    }
+
+    .icon{
+      width:44px; height:44px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,255,255,.16), transparent 55%),
+        linear-gradient(135deg, rgba(77,163,255,.20), rgba(138,92,255,.12));
+      display:grid; place-items:center;
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    }
+    .card h4{margin: 12px 0 6px; font-size: 16px; letter-spacing:-.2px;}
+    .card p{margin:0; color: var(--muted); line-height:1.6; font-size: 14px;}
+
+    .list{
+      margin: 12px 0 0;
+      padding: 0;
+      list-style:none;
+      display:grid; gap:10px;
+      color: var(--muted);
+      font-weight:700;
+      font-size: 14px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.03);
+    }
+    .bullet{
+      flex:0 0 auto;
+      width:20px; height:20px; border-radius: 8px;
+      border: 1px solid rgba(77,163,255,.35);
+      background: rgba(77,163,255,.10);
+      position:relative;
+      margin-top: 1px;
+    }
+    .bullet:after{
+      content:"";
+      position:absolute; inset:5px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(77,163,255,.6), rgba(138,92,255,.5));
+      opacity:.85;
+    }
+
+    /* Gallery */
+    /* Gallery (uniform thumbnails) */
+.gallery{
+  display:grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+
+/* SVE slike jednake: 4 po redu na desktopu, 2 na tablet, 1 na fonu */
+.shot{
+  grid-column: span 3;              /* 12 / 3 = 4 kolone */
+  aspect-ratio: 4 / 3;              /* svi isti format */
+  min-height: unset;                /* ukloni ono staro */
+  height: auto;
+  border-radius: 18px;
+}
+
+/* malo manje */
+.shot img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+}
+
+/* responsive */
+@media (max-width: 980px){
+  .shot{ grid-column: span 6; }     /* 2 kolone */
+}
+@media (max-width: 560px){
+  .shot{ grid-column: span 12; }    /* 1 kolona */
+}
+
+   
+
+    /* Locations */
+    .locGrid{display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;}
+    @media (max-width: 980px){ .locGrid{grid-template-columns:1fr;} }
+    .loc{
+      padding: 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow2);
+      position:relative;
+      overflow:hidden;
+    }
+    .loc h4{margin: 0 0 6px; font-size: 16px; letter-spacing:-.2px;}
+    .loc .addr{color: var(--muted); font-weight:700; line-height:1.5; margin-bottom: 10px;}
+    .loc .row{display:flex; gap:10px; flex-wrap:wrap;}
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      color: rgba(255,255,255,.85);
+      font-weight:800;
+      font-size: 12px;
+    }
+
+    /* Form */
+    form{
+      display:grid;
+      gap: 12px;
+    }
+    .field{
+      display:grid; gap:6px;
+    }
+    label{font-weight:800; font-size: 12px; color: rgba(255,255,255,.82); letter-spacing:.02em;}
+    input, textarea{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline: none;
+      transition: border-color .22s var(--ease), background .22s var(--ease);
+      font-size: 14px;
+    }
+    textarea{min-height: 110px; resize: vertical;}
+    input:focus, textarea:focus{
+      border-color: rgba(77,163,255,.55);
+      background: rgba(255,255,255,.055);
+    }
+    .formRow{display:grid; grid-template-columns:1fr 1fr; gap: 12px;}
+    @media (max-width: 720px){ .formRow{grid-template-columns:1fr;} }
+
+    /* Footer */
+    footer{
+      padding: 34px 0 44px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.14));
+    }
+    .footGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:start;
+    }
+    @media (max-width: 980px){ .footGrid{grid-template-columns:1fr;} }
+    .footSmall{color: var(--muted2); font-size: 12px; line-height:1.6;}
+    .footLinks{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;}
+    @media (max-width:980px){ .footLinks{justify-content:flex-start;} }
+
+    /* Reveal animation baseline */
+    .reveal{
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .7s var(--ease), transform .7s var(--ease);
+    }
+    .reveal.in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nice scroll */
+    html{scroll-behavior:smooth}
+    ::selection{background: rgba(77,163,255,.35)}
+
+
+
+    /* Auto-scrolling carousel */
+.carousel{
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  overflow: hidden;
+  box-shadow: var(--shadow2);
+}
+
+/* fade na ivicama (skup look) */
+.carousel::before,
+.carousel::after{
+  content:"";
+  position:absolute; top:0; bottom:0; width: 70px;
+  z-index: 3;
+  pointer-events:none;
+}
+.carousel::before{
+  left:0;
+  background: linear-gradient(90deg, rgba(7,10,18,1), rgba(7,10,18,0));
+}
+.carousel::after{
+  right:0;
+  background: linear-gradient(270deg, rgba(7,10,18,1), rgba(7,10,18,0));
+}
+
+.carouselTrack{
+  display:flex;
+  gap: 12px;
+  padding: 16px;
+  width: max-content;           /* bitno za “ticker” */
+  will-change: transform;
+  animation: scrollX var(--scrollDur, 26s) linear infinite;
+}
+
+/* pauza kad pređeš mišem */
+.carousel:hover .carouselTrack{
+  animation-play-state: paused;
+}
+
+@keyframes scrollX{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(calc(-1 * var(--scrollDist, 600px))); }
+}
+
+/* item */
+.cItem{
+  all: unset;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+/* uniform thumbnail size */
+.cItem.shot{
+  width: 220px;
+  height: 150px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.03);
+  overflow:hidden;
+  box-shadow: 0 14px 40px rgba(0,0,0,.28);
+  transition: transform .28s var(--ease), border-color .28s var(--ease);
+}
+.cItem.shot:hover{
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(255,255,255,.16);
+}
+.cItem.shot img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  transform: scale(1.03);
+  transition: transform .35s var(--ease);
+}
+.cItem.shot:hover img{ transform: scale(1.08); }
+
+/* responsive sizing */
+@media (max-width: 560px){
+  .cItem.shot{ width: 170px; height: 118px; }
+  .carousel::before,.carousel::after{ width: 40px; }
+}
+/* Floating Call Button */
+.fabCall{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4da3ff, #8a5cff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:
+    0 18px 50px rgba(0,0,0,.45),
+    0 0 0 0 rgba(77,163,255,.6);
+  z-index: 999;
+  animation: pulseCall 2s infinite;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+
+.fabCall:hover{
+  transform: scale(1.08);
+  box-shadow:
+    0 22px 60px rgba(0,0,0,.55),
+    0 0 0 12px rgba(77,163,255,.08);
+}
+
+/* Puls animacija */
+@keyframes pulseCall{
+  0%{
+    box-shadow:
+      0 0 0 0 rgba(77,163,255,.6),
+      0 18px 50px rgba(0,0,0,.45);
+  }
+  70%{
+    box-shadow:
+      0 0 0 18px rgba(77,163,255,0),
+      0 18px 50px rgba(0,0,0,.45);
+  }
+  100%{
+    box-shadow:
+      0 0 0 0 rgba(77,163,255,0),
+      0 18px 50px rgba(0,0,0,.45);
+  }
+}
+
+/* SAMO NA MOBILNOM */
+@media (min-width: 768px){
+  .fabCall{
+    display:none;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawerPanel" role="dialog" aria-modal="true" aria-label="Meni">
+      <div class="drawerTop">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>UNIVERZAL</div>
+        </div>
+        <button class="btn" id="closeDrawer" type="button">Zatvori</button>
+      </div>
+      <div class="drawerLinks">
+        <a href="#ponuda">Ponuda</a>
+        <a href="#program">Program</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#lokacije">Lokacije</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+      <div class="divider"></div>
+      <a class="btn primary" href="tel:+38121830231"><span class="dot"></span> Pozovi: 021/830-231</a>
+      <p class="small">Tip: kad staviš prave fotke magacina/robe/ekipe, ovo izgleda 3x skuplje.</p>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap">
+      <div class="navInner">
+        <a class="brand" href="#top">
+          <div class="logo" aria-hidden="true"></div>
+          <div>UNIVERZAL</div>
+        </a>
+
+        <div class="navLinks" aria-label="Glavna navigacija">
+          <a href="#ponuda">Ponuda</a>
+          <a href="#program">Program</a>
+          <a href="#galerija">Galerija</a>
+          <a href="#lokacije">Lokacije</a>
+          <a href="#kontakt">Kontakt</a>
+        </div>
+
+        <div class="navCtas">
+          <a class="btn primary" href="tel:+38121830231"><span class="dot"></span> Pozovi</a>
+          <button class="btn burger" id="openDrawer" type="button">Meni</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="blob b1" aria-hidden="true"></div>
+    <div class="blob b2" aria-hidden="true"></div>
+    <div class="blob b3" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="heroCard reveal">
+        <div class="heroGrid">
+          <div class="heroLeft">
+            <div class="badge"><span class="spark" aria-hidden="true"></span> Firma uspešno posluje <b>20+ godina</b></div>
+            <h1>Građevinski materijal, boje i alat — <span style="background:linear-gradient(135deg, rgba(77,163,255,.95), rgba(138,92,255,.95)); -webkit-background-clip:text; background-clip:text; color:transparent;">bez čekanja</span>.</h1>
+            <p class="lead">
+              UNIVERZAL d.o.o. снабдева мајсторе и домаћинства: građevinski materijal, elektro i vodovodni program,
+              miksovanje boja i lakova, šrafovska roba, kućne potrepštine, bela tehnika i alati.
+            </p>
+
+            <div class="heroCtas">
+              <a class="btn primary" href="#kontakt"><span class="dot"></span> Pošalji upit</a>
+              <a class="btn secondary" href="tel:+38121830231">Pozovi: <span class="mono">021/830-231</span></a>
+              <a class="btn secondary" href="mailto:univerzalzabalj@neobee.net">E-mail</a>
+            </div>
+
+            <div class="trustRow" aria-label="Istaknute prednosti">
+              <span class="pill"><span class="check" aria-hidden="true"></span> Veleprodaja i maloprodaja</span>
+              <span class="pill"><span class="check" aria-hidden="true"></span> Miksovanje boja</span>
+              <span class="pill"><span class="check" aria-hidden="true"></span> 3 lokacije</span>
+              <span class="pill"><span class="check" aria-hidden="true"></span> Pristupačne cene</span>
+            </div>
+          </div>
+
+          <div class="heroRight">
+            <div class="preview">
+              <div class="kpiRow">
+                <div class="kpi">
+                  <div class="kpiTop">
+                    <div class="kpiLabel">Godina iskustva</div>
+                    <span class="tag">POUZDANO</span>
+                  </div>
+                  <div class="kpiVal"><span class="count" data-to="20">0</span>+</div>
+                  <div class="kpiSub">kontinuiranog poslovanja</div>
+                </div>
+                <div class="kpi">
+                  <div class="kpiTop">
+                    <div class="kpiLabel">Lokacije</div>
+                    <span class="tag">BRZO</span>
+                  </div>
+                  <div class="kpiVal"><span class="count" data-to="3">0</span></div>
+                  <div class="kpiSub">Žabalj • Đurđevo • Gospođinci</div>
+                </div>
+              </div>
+
+              <div class="contactCard">
+                <h3>Kontakt (Žabalj)</h3>
+                <div class="contactLines">
+                  <a href="tel:+38121830231"><span>Telefon</span><span class="mono">021-830-231</span></a>
+                  <a href="tel:+38121831215"><span>Tel/Fax</span><span class="mono">021-831-215</span></a>
+                  <a href="tel:+381640365691"><span>Mobilni</span><span class="mono">064-036-5691</span></a>
+                </div>
+                <div class="hint">Vidovdanska 4, 21230 Žabalj • <span class="mono">univerzalzabalj@neobee.net</span></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PONUDA -->
+  <section class="section" id="ponuda">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Ponuda</div>
+        <h2 class="title">Sve što ti treba za kuću, radionicu ili gradilište — na jednom mestu.</h2>
+        <p class="sub">
+          Fokus je praktičan: dođeš, kažeš šta radiš, dobiješ preporuku i materijal.
+          Ako je za objekat — pošalješ spisak i dobiješ ponudu.
+        </p>
+      </div>
+
+      <div class="grid three" style="margin-top:18px;">
+        <div class="card hover reveal">
+          <div class="icon" aria-hidden="true">🏗️</div>
+          <h4>Građevinski materijal</h4>
+          <p>Cement, malteri, lepkovi, osnovni građevinski program za radove svih tipova.</p>
+        </div>
+        <div class="card hover reveal">
+          <div class="icon" aria-hidden="true">🎨</div>
+          <h4>Boje i lakovi (miksovanje)</h4>
+          <p>Miksovanje svih vrsta boja i lakova od više proizvođača — brzo i precizno.</p>
+        </div>
+        <div class="card hover reveal">
+          <div class="icon" aria-hidden="true">🔧</div>
+          <h4>Alat + sitan materijal</h4>
+          <p>Ručni alati, šrafovska roba, okovi i kućne potrepštine — “ono što uvek fali”.</p>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:18px;">
+        <div class="card reveal">
+          <div class="kicker">Delatnost</div>
+          <h3 class="title" style="margin-top:10px;">Program po screenshotu (sve što već prodaju)</h3>
+          <ul class="list">
+            <li><span class="bullet"></span> Trgovina na veliko i malo</li>
+            <li><span class="bullet"></span> Prodaja građevinskog materijala</li>
+            <li><span class="bullet"></span> Prodaja elektro i vodovodnog materijala</li>
+            <li><span class="bullet"></span> Prodaja i miksovanje svih vrsta boja i lakova (više proizvođača)</li>
+            <li><span class="bullet"></span> Prodaja bele tehnike</li>
+            <li><span class="bullet"></span> Prodaja bicikla, mopeda i delova za njih</li>
+            <li><span class="bullet"></span> Prodaja šrafovske robe, okova i kućnih potrepština</li>
+            <li><span class="bullet"></span> Prodaja aparata za drvnu i metalsku industriju</li>
+            <li><span class="bullet"></span> Prodaja ručnih alata</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="kicker">Za firme i majstore</div>
+          <h3 class="title" style="margin-top:10px;">Ponuda za objekat</h3>
+          <p class="sub" style="margin-bottom:14px;">
+            Pošalji spisak materijala ili slike/merenja — odgovaramo sa predlogom i cenom.
+          </p>
+          <div class="grid" style="gap:10px;">
+            <a class="btn primary" href="#kontakt"><span class="dot"></span> Pošalji upit</a>
+            <a class="btn" href="tel:+381640365691">Hitno? Pozovi: <span class="mono">064/036-5691</span></a>
+            <div class="small">* Ovaj deo je “money maker”: što je lakše poslati upit, više posla ulazi.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM -->
+  <section class="section" id="program" style="padding-top:0;">
+    <div class="wrap">
+      <div class="grid two">
+        <div class="reveal">
+          <div class="kicker">Zašto UNIVERZAL</div>
+          <h2 class="title">Brzo. Lokalno. Praktično.</h2>
+          <p class="sub">Ne prodaja radi prodaje — nego da posao bude gotov kako treba.</p>
+
+          <div class="grid" style="gap:12px;">
+            <div class="card hover">
+              <h4>✅ Pristupačne cene</h4>
+              <p>Jasne cene, bez “iznenađenja”, posebno za redovne kupce i firme.</p>
+            </div>
+            <div class="card hover">
+              <h4>✅ 3 lokacije</h4>
+              <p>Žabalj, Đurđevo i Gospođinci — bliže si robi, manje cimanja.</p>
+            </div>
+            <div class="card hover">
+              <h4>✅ Miksovanje boja</h4>
+              <p>Boja po uzorku / nijansi. Ovo stavi kao “hero selling point”.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="kicker">Brzi kontakt</div>
+          <h3 class="title" style="margin-top:10px;">Jedan klik → poziv</h3>
+          <p class="sub">Telefon je konverzija. Na mobilnom ovo mora da bude “u facu”.</p>
+
+          <div class="grid" style="gap:10px;">
+            <a class="btn primary" href="tel:+38121830231"><span class="dot"></span> Žabalj: 021/830-231</a>
+            <a class="btn" href="tel:+38121831215">Tel/Fax: 021/831-215</a>
+            <a class="btn" href="tel:+381640365691">Mobilni: 064/036-5691</a>
+            <a class="btn" href="mailto:univerzalzabalj@neobee.net">E-mail: univerzalzabalj@neobee.net</a>
+          </div>
+
+          <div class="hint">Vlasnik (po starom sajtu): Aleksandar Božin • D.O.O. “UNIVERZAL”</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIJA -->
+  <section class="section" id="galerija">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Galerija</div>
+        <h2 class="title">Galerija</h2>
+       
+      </div>
+
+    <div class="carousel reveal" style="margin-top:18px;">
+  <div class="carouselTrack" id="galleryTrack">
+    <!-- 1x set slika -->
+    <button class="cItem shot" type="button" data-full="gal1.jpg">
+      <img alt="Magacin i roba" src="gal1.jpg">
+    </button>
+
+    <button class="cItem shot" type="button" data-full="gal2.jpg">
+      <img alt="Alat" src="gal2.jpg">
+    </button>
+
+    <button class="cItem shot" type="button" data-full="gal3.jpg">
+      <img alt="Boje" src="gal3.jpg">
+    </button>
+
+    <button class="cItem shot" type="button" data-full="gal4.jpg">
+      <img alt="Vodovodni program" src="gal4.jpg">
+    </button>
+
+    <button class="cItem shot" type="button" data-full="gal5.jpeg">
+      <img alt="Elektro program" src="gal5.jpeg">
+    </button>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+  <!-- LOKACIJE -->
+  <section class="section" id="lokacije">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="kicker">Lokacije</div>
+        <h2 class="title">Žabalj • Đurđevo • Gospođinci</h2>
+        <p class="sub">U novom sajtu ovo ide kao “mapa + klik za navigaciju”, ali ovde je već premium kartica format.</p>
+      </div>
+
+      <div class="locGrid" style="margin-top:18px;">
+        <div class="loc reveal">
+          <h4>Žabalj — D.O.O. “UNIVERZAL”</h4>
+          <div class="addr">Vidovdanska 4, 21230 Žabalj</div>
+          <div class="row">
+            <a class="chip" href="tel:+38121830231">📞 021-830-231</a>
+            <a class="chip" href="tel:+38121831215">☎️/Fax 021-831-215</a>
+            <a class="chip" href="tel:+381640365691">📱 064-036-5691</a>
+          </div>
+        </div>
+
+        <div class="loc reveal">
+          <h4>Đurđevo — P.J. “UNIVERZAL”</h4>
+          <div class="addr">Kralja Petra I 64</div>
+          <div class="row">
+            <a class="chip" href="tel:+38121839596">📞 021-839-596</a>
+          </div>
+        </div>
+
+        <div class="loc reveal">
+          <h4>Gospođinci — P.J. “UNIVERZAL”</h4>
+          <div class="addr">Kralja Petra I 36</div>
+          <div class="row">
+            <a class="chip" href="tel:+38121836539">📞 021-836-539</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="section" id="kontakt" style="padding-top:0;">
+    <div class="wrap">
+      <div class="grid two">
+        <div class="reveal">
+          <div class="kicker">Kontakt</div>
+          <h2 class="title">Pošalji upit (ponuda, dostupnost, cena)</h2>
+          <p class="sub">
+            Ovo je “ulaz” za posao. U realnoj verziji može i WhatsApp/Viber dugme + automatski mail.
+            Ovde forma radi kao demo (ne šalje ništa serveru).
+          </p>
+
+          <div class="card">
+            <form id="contactForm">
+              <div class="formRow">
+                <div class="field">
+                  <label for="name">Ime i prezime</label>
+                  <input id="name" name="name" placeholder="Npr. Marko Marković" required>
+                </div>
+                <div class="field">
+                  <label for="phone">Telefon</label>
+                  <input id="phone" name="phone" placeholder="Npr. 064/..." required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="msg">Poruka / spisak materijala</label>
+                <textarea id="msg" name="msg" placeholder="Npr. Treba mi lepak + mrežica + fasada za ~120m2..."></textarea>
+              </div>
+
+              <button class="btn primary" type="submit"><span class="dot"></span> Pošalji upit</button>
+              <div class="small" id="formNote">Forma je demo. U pravom sajtu: šalje mail + potvrdu.</div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="kicker">Direktno</div>
+          <h3 class="title" style="margin-top:10px;">Brzi kanali</h3>
+          <p class="sub">Kad radiš “profi” sajt, najbitnije je da broj i mail budu svuda dostupni.</p>
+
+          <div class="grid" style="gap:10px;">
+            <a class="btn primary" href="tel:+38121830231"><span class="dot"></span> Pozovi (Žabalj)</a>
+            <a class="btn" href="mailto:univerzalzabalj@neobee.net">Pošalji e-mail</a>
+            <a class="btn" href="#lokacije">Vidi lokacije</a>
+          </div>
+
+          <div class="divider"></div>
+          <div class="small">
+            <b>Web:</b> www.univerzal.backabanat.com<br/>
+            <b>Owner (stari sajt):</b> Aleksandar Božin
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footGrid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <div class="logo" aria-hidden="true"></div>
+            <div>UNIVERZAL</div>
+          </div>
+          <div class="footSmall">
+            © <span id="year"></span> UNIVERZAL d.o.o. • Trgovina na veliko i malo • Građevinski materijal • Boje i lakovi (miksovanje) • Alat
+          </div>
+        </div>
+        <div class="footLinks">
+          <a class="btn" href="#top">Nazad gore</a>
+          <a class="btn" href="tel:+38121830231">Pozovi</a>
+          <a class="btn" href="mailto:univerzalzabalj@neobee.net">E-mail</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="drawer" id="lightbox" aria-hidden="true">
+    <div class="drawerPanel" style="left:50%; right:auto; transform: translate(-50%, 10%) scale(.98); width:min(980px, 92vw); border-radius: 22px; border-left:none;">
+      <div class="drawerTop">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>Galerija</div>
+        </div>
+        <button class="btn" id="closeLightbox" type="button">Zatvori</button>
+      </div>
+      <div style="border-radius: 20px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03);">
+        <img id="lightboxImg" alt="Pregled slike" style="width:100%; height: min(72vh, 620px); object-fit:cover; display:block;">
+      </div>
+      <p class="small" style="margin:10px 2px 0;">Tip: zameni placeholder slike sa realnim fotkama iz radnje i magacina.</p>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- Floating Call Button (mobile only) -->
+<a href="tel:+38121830231" class="fabCall" aria-label="Pozovi odmah">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+    <path d="M6.6 10.8c1.8 3.5 4.1 5.8 7.6 7.6l2.5-2.5c.3-.3.7-.4 1.1-.3
+    1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1v4c0 .6-.4 1-1 1C11.3 22
+    2 12.7 2 1c0-.6.4-1 1-1h4c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4
+    0 .8-.3 1.1L6.6 10.8z"
+    fill="white"/>
+  </svg>
+</a>
+
+  <script>
+    // ======================
+    // Smooth "premium" JS
+    // ======================
+    const $ = (q, root=document) => root.querySelector(q);
+    const $$ = (q, root=document) => Array.from(root.querySelectorAll(q));
+
+    // Year
+    $("#year").textContent = new Date().getFullYear();
+
+    // Drawer (mobile menu)
+    const drawer = $("#drawer");
+    const openDrawer = $("#openDrawer");
+    const closeDrawer = $("#closeDrawer");
+
+    function setDrawer(open){
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    openDrawer?.addEventListener("click", () => setDrawer(true));
+    closeDrawer?.addEventListener("click", () => setDrawer(false));
+    drawer.addEventListener("click", (e) => { if(e.target === drawer) setDrawer(false); });
+    $$(".drawerLinks a", drawer).forEach(a => a.addEventListener("click", ()=> setDrawer(false)));
+
+    // Reveal on scroll
+    const revealEls = $$(".reveal");
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(ent.isIntersecting){
+          ent.target.classList.add("in");
+          io.unobserve(ent.target);
+        }
+      })
+    }, { threshold: 0.18 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Animated counters (run when hero visible)
+    const counters = $$(".count");
+    const counterIO = new IntersectionObserver((entries)=>{
+      entries.forEach(ent=>{
+        if(!ent.isIntersecting) return;
+        const el = ent.target;
+        const to = Number(el.dataset.to || 0);
+        const dur = 850; // ms
+        const start = performance.now();
+        const from = 0;
+
+        function tick(now){
+          const t = Math.min(1, (now - start) / dur);
+          // easeOutCubic
+          const e = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(from + (to - from) * e);
+          if(t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      })
+    }, { threshold: 0.6 });
+    counters.forEach(c => counterIO.observe(c));
+
+    // Lightbox gallery
+    const lightbox = $("#lightbox");
+    const lightboxImg = $("#lightboxImg");
+    const closeLightbox = $("#closeLightbox");
+
+    function setLightbox(open, src){
+      lightbox.classList.toggle("open", open);
+      lightbox.setAttribute("aria-hidden", String(!open));
+      if(open && src) lightboxImg.src = src;
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    $$(".shot").forEach(card=>{
+      card.addEventListener("click", ()=>{
+        const src = card.dataset.full || card.querySelector("img")?.src;
+        setLightbox(true, src);
+      });
+    });
+    closeLightbox?.addEventListener("click", ()=> setLightbox(false));
+    lightbox.addEventListener("click", (e)=>{ if(e.target === lightbox) setLightbox(false); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape") { setDrawer(false); setLightbox(false); } });
+
+    // Contact form demo
+    $("#contactForm")?.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const note = $("#formNote");
+      note.textContent = "✔️ Upit spreman (demo). U pravom sajtu: šalje se na mail + potvrda kupcu.";
+      note.style.color = "rgba(30,227,182,.9)";
+      setTimeout(()=>{
+        note.textContent = "Forma je demo. U pravom sajtu: šalje mail + potvrdu.";
+        note.style.color = "";
+      }, 3200);
+
+      // Ovde bi inače išao fetch() ka backendu ili mail servisu.
+      e.target.reset();
+    });
+
+    // Subtle parallax on blobs (mouse)
+    const blobs = $$(".blob");
+    let mx=0, my=0;
+    window.addEventListener("mousemove", (e)=>{
+      mx = (e.clientX / window.innerWidth - 0.5);
+      my = (e.clientY / window.innerHeight - 0.5);
+    }, { passive:true });
+
+    function animate(){
+      blobs.forEach((b, i)=>{
+        const k = (i+1) * 10;
+        b.style.transform = `translate3d(${mx * k}px, ${my * k}px, 0)`;
+      });
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+
+
+
+
+
+
+    // Auto-scroller: duplicate items + calculate exact scroll distance
+(function initCarousel(){
+  const track = document.getElementById("galleryTrack");
+  if(!track) return;
+
+  // Dupliraj sadržaj (1x) da imamo loop bez praznine
+  track.insertAdjacentHTML("beforeend", track.innerHTML);
+
+  // Izračunaj distancu do pola (pošto je duplirano)
+  // scrollDist = širina prvog seta
+  requestAnimationFrame(() => {
+    const total = track.scrollWidth;
+    const dist = total / 2;
+
+    // Postavi CSS varijable (distanca + brzina)
+    track.style.setProperty("--scrollDist", dist + "px");
+
+    // Brzina: px/sec -> preračun u sekunde (manje = brže)
+    const pxPerSec = 80; // menjaš po ukusu: 60 sporije, 120 brže
+    const dur = Math.max(14, Math.round(dist / pxPerSec));
+    track.style.setProperty("--scrollDur", dur + "s");
+  });
+})();
+
+  </script>
+</body>
+</html>
